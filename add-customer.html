@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Customer</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to bottom,#e6dada,#d4c4fb);
+    margin:0;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    background:#b8a1e0;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    width:100%;
+    max-width:520px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:25px;
+    color:black;
+}
+
+label{
+    display:block;
+    margin-top:14px;
+    font-weight:bold;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    margin-top:6px;
+    font-size:15px;
+    background:#f0e8ff;
+}
+
+textarea{
+    resize:vertical;
+    min-height:80px;
+}
+
+.btn{
+    margin-top:30px;
+    width:100%;
+    padding:16px;
+    font-size:22px;
+    font-weight:bold;
+    border:none;
+    border-radius:15px;
+    background:#2d1b4e;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.home-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#2d1b4e;
+    color:white;
+    padding:10px 20px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<a href="customers.html" class="home-btn">🏠 Back</a>
+
+<div class="container">
+
+<h1>ADD CUSTOMER</h1>
+
+<form id="customerForm">
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Phone</label>
+<input type="text" name="phone" required>
+
+<label>Address</label>
+<input type="text" name="address" required>
+
+<label>Interested Property</label>
+<select name="interested_properties" id="interested">
+<option value="">Loading properties...</option>
+</select>
+
+<label>Budget (AED)</label>
+<input type="number" name="budget_aed" required>
+
+<label>Email</label>
+<input type="email" name="email">
+
+<label>Age</label>
+<input type="number" name="age" min="18" required>
+
+<label>Preferred Type</label>
+<select name="preferred_type" id="ptype">
+<option value="">Loading...</option>
+</select>
+
+<label>Preferred Category</label>
+<select name="preferred_category" id="pcat">
+<option value="">Loading...</option>
+</select>
+
+<label>Total Investment</label>
+<input type="number" name="total_invested_aed" value="0">
+
+<label>Client Since</label>
+<input type="date" name="client_since" required>
+
+<label>Notes</label>
+<textarea name="notes"></textarea>
+
+<label>Customer Photo</label>
+<input type="file" name="photo" accept="image/*">
+
+<label>Emirates ID Front</label>
+<input type="file" name="eid_front" accept="image/*">
+
+<label>Emirates ID Back</label>
+<input type="file" name="eid_back" accept="image/*">
+
+<button type="submit" class="btn">SAVE CLIENT</button>
+
+</form>
+</div>
+
+<script>
+
+/* ================= DEFAULT DATE ================= */
+document.querySelector('[name="client_since"]').valueAsDate = new Date();
+
+/* ================= LOAD ADDONS ================= */
+fetch('/api/addons')
+.then(r => r.json())
+.then(data => {
+
+    const typeSelect = document.getElementById('ptype');
+    typeSelect.innerHTML = '<option value="">Select Type</option>';
+
+    data.property_types.forEach(t=>{
+        typeSelect.innerHTML += `<option value="${t}">${t}</option>`;
+    });
+
+    const catSelect = document.getElementById('pcat');
+    catSelect.innerHTML = '<option value="">Select Category</option>';
+
+    data.categories.forEach(c=>{
+        catSelect.innerHTML += `<option value="${c}">${c}</option>`;
+    });
+
+})
+.catch(()=>console.log("Addons load failed"));
+
+/* ================= LOAD PROPERTIES ================= */
+fetch('/api/properties-list')
+.then(r=>r.json())
+.then(properties=>{
+
+    const select=document.getElementById('interested');
+    select.innerHTML='<option value="">Select Property</option>';
+
+    properties.forEach(p=>{
+        select.innerHTML +=
+        `<option value="${p.title}">
+            ${p.title} (${p.category})
+        </option>`;
+    });
+
+})
+.catch(()=>console.log("Properties load failed"));
+
+/* ================= SUBMIT FORM ================= */
+document.getElementById('customerForm')
+.addEventListener('submit', async function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    try{
+        const response = await fetch('/api/submit-customer',{
+            method:'POST',
+            body:formData
+        });
+
+        const result = await response.json();
+
+        if(result.success){
+
+            alert("✅ Customer Added!\nID: "+result.customer_id);
+
+            this.reset();
+            document.querySelector('[name="client_since"]').valueAsDate = new Date();
+
+        }else{
+            alert("Error: "+result.message);
+        }
+
+    }catch(err){
+        console.error(err);
+        alert("Server connection failed.");
+    }
+});
+</script>
+
+</body>
+</html>

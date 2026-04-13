@@ -1,0 +1,4 @@
+customer_id,name,phone,email,address,age,budget_aed,preferred_type,preferred_category,interested_properties,client_since,total_invested_aed,notes,photo_filename,eid_front_filename,eid_back_filename,added_date
+C7992342B,harshil,9339201164,harshilkhandhar82@gmail.com,C-202 ANAND AVENUE SURAT,19,29999999000,Townhouse,Sale,Penthouse in Bay,2026-04-06,1000000000000000,,,,,2026-04-06 16:54
+C7D72EAC9,VIAN,8240913431,vuan@gmail.com,CCU,18,8900000000,Office,Sale,PROPERTY FOR SALE,2026-04-06,09000000,nice man,C7D72EAC9_photo.png,,,2026-04-06 17:27
+CDDC23B60,harshil,933,new@gmail.com,c2,19,1000,,,AFFORDABLE APARTMENT IN OUTSKIRTS,2026-04-06,0,,CDDC23B60_photo.png,,,2026-04-06 18:06

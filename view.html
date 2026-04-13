@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>View Customers</title>
+
+<style>
+body{
+font-family:Segoe UI;
+background:#f4f4f4;
+padding:30px;
+}
+
+h1{text-align:center;margin-bottom:30px;}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ccc;
+text-align:left;
+}
+
+th{
+background:#6a0dad;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f9f9f9;
+}
+
+.home{
+display:inline-block;
+margin-bottom:20px;
+text-decoration:none;
+background:#6a0dad;
+color:white;
+padding:10px 20px;
+border-radius:30px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="customers.html" class="home">⬅ Back</a>
+
+<h1>Customers List</h1>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Budget</th>
+<th>Preferred</th>
+</tr>
+</thead>
+<tbody id="customersTable"></tbody>
+</table>
+
+<script>
+fetch('/api/customers')
+.then(r=>r.json())
+.then(data=>{
+
+const table=document.getElementById('customersTable');
+
+data.forEach(c=>{
+table.innerHTML+=`
+<tr>
+<td>${c.customer_id}</td>
+<td>${c.name}</td>
+<td>${c.phone}</td>
+<td>${c.email}</td>
+<td>${c.budget_aed}</td>
+<td>${c.preferred_type} ${c.preferred_category}</td>
+</tr>`;
+});
+});
+</script>
+
+</body>
+</html>
